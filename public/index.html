@@ -11,6 +11,20 @@
     <link rel="icon" type="image/x-icon" href="/assets/favicon.e0a75f4a.ico" />
     <link rel="icon" type="image/svg+xml" href="/assets/favicon.17e50649.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#3157d5" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <script>
+      (() => {
+        try {
+          const saved = localStorage.getItem('games-theme');
+          if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (_) {}
+      })();
+    </script>
 
     <!-- SEO 基础标签 -->
     <title>烙馍网 - 免费在线小游戏，即点即玩无需下载</title>
@@ -115,8 +129,8 @@ window.__h82AlnkH6D91__("WyJwdWItNjA5NjczMTg0ODg3NzExMyIsW251bGwsbnVsbCxudWxsLCJ
           s.parentNode.insertBefore(hm, s);
         })();
     </script>
-    <script type="module" crossorigin src="/assets/index.9803bd0a.js"></script>
-    <link rel="stylesheet" href="/assets/index.6b368e27.css">
+    <script type="module" crossorigin src="/assets/index.581061d7.js"></script>
+    <link rel="stylesheet" href="/assets/index.e21c4d49.css">
   </head>
   <body>
     <div id="app"></div>
