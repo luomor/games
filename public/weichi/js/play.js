@@ -164,7 +164,7 @@ $(function() {
         }).on(b, function() {
             t(9);
             d()
-        })) : location.href.match(/challenge\.html/) ? ($("#currentstatus").html("\u73fe\u5728\u3001<em>" + ka[Number(localStorage.getItem("cosumi_rank"))] + "</em>\u3067\u3059\u3002\u30b3\u30df\u306f<em>" + la[Number(localStorage.getItem("cosumi_rank"))] + "\u76ee</em>\u3067\u3059"), $("#currentstatus em").css({
+        })) : location.href.match(/challenge\.html/) ? ($("#currentstatus").html("\u73fe\u5728\u3001<em>" + ka[Number(localStorage.getItem("luomor_rank"))] + "</em>\u3067\u3059\u3002\u30b3\u30df\u306f<em>" + la[Number(localStorage.getItem("luomor_rank"))] + "\u76ee</em>\u3067\u3059"), $("#currentstatus em").css({
                 fontSize: "140%",
                 color: "#881144"
             }), $("#timebar-2").animate({
@@ -497,7 +497,7 @@ $(function() {
         var a = "replay/?";
         location.href.match(/(seven|onecolor|blindfold|jungo|challenge)\.html/) && (a += "f=" + RegExp.$1.substr(0,
             1) + "&");
-        a = 1 == v ? a + "b=You&w=COSUMI" : a + "b=COSUMI&w=You";
+        a = 1 == v ? a + "b=You&w=LUOMOR" : a + "b=LUOMOR&w=You";
         a += "&k=";
         a = location.href.match(/seven\.html/) ? a + "9" : 8 >= f || 0 == g || A || location.href.match(/jungo\.html/) ? a + "0" : location.href.match(/challenge\.html/) ? a + String(la[Number(V)]) : a + "6.5";
         a = a + "&r=" + I;
@@ -531,32 +531,25 @@ $(function() {
     function d() {
         var a, e = (new Date).getTime() + 300;
         ++w;
-        location.href.match(/seven\.html/) ? E = "s" : location.href.match(/jungo\.html/) ? (E = "j" + String(f), v = 1) : location.href.match(/challenge\.html/) ? (E = "c" + localStorage.getItem("cosumi_rank"), v = 2) : E = String(f);
+        location.href.match(/seven\.html/) ? E = "s" : location.href.match(/jungo\.html/) ? (E = "j" + String(f), v = 1) : location.href.match(/challenge\.html/) ? (E = "c" + localStorage.getItem("luomor_rank"), v = 2) : E = String(f);
         void 0 != g && (E += "l" + String(g));
         A && (E = 1 == v ? E + ("h" + String(A)) : E + ("h-" + String(A)));
         void 0 == v && (v =
             8 >= f || 0 == g ? 1 : .5 > Math.random() ? 1 : 2);
         Y = location.href.match(/onecolor\.html/) ? "1" : location.href.match(/blindfold\.html/) ? "2" : "0";
         F = A ? 2 : 1;
-        location.href.match(/challenge\.html/) && localStorage.setItem("cosumi_game_started", "1");
-        $.post("server/id.php?m=" + E + "&cm=" + Y, {
-            m: E,
-            cm: Y,
-            c: 1 == v ? "b" : "w",
-            f: "j",
-            dummy: (new Date).getTime()
-        }, function(b) {
-            w = 0;
-            N = b.i;
-            ha = b.m;
-            Z = Math.floor(16 * Math.random()).toString(16);
-            for (b = 0; 10 > b; ++b) Z += (parseInt(N.charAt(b + 2), 16) ^ parseInt(N.charAt(24 - b), 16) ^ Ia[b]).toString(16);
-            Z += Math.floor(16 * Math.random()).toString(16);
-            a = (new Date).getTime();
-            e > a ? setTimeout(xa, e - a) : xa()
-        }, "json").fail(function(a) {
-            "503" == a.status ? T("Sorry, Server is Busy Now", 1) : 3 > w ? setTimeout(d, 1E3 * w) : T("Sorry, an Error Occurred", 1)
-        })
+        location.href.match(/challenge\.html/) && localStorage.setItem("luomor_game_started", "1");
+        N = "local" + (new Date).getTime();
+        Z = "local";
+        ha = F == v ? "" : WeichiAI.chooseMove(n, F, {
+            size: f,
+            history: k,
+            level: g,
+            isLegal: fa
+        });
+        w = 0;
+        a = (new Date).getTime();
+        e > a ? setTimeout(xa, e - a) : xa()
     }
 
     function xa() {
@@ -564,27 +557,21 @@ $(function() {
     }
 
     function pa() {
-        var a = (new Date).getTime(),
-            e, b;
+        var move;
         ++w;
-        $.post("server/move.php?m=" + E + "&cm=" + Y, {
-                m: String(k[k.length - 1]),
-                r: String(k.length),
-                i: N,
-                z: Z,
-                f: "j",
-                dummy: (new Date).getTime()
-            },
-            function(c) {
-                w = 0;
-                e = (new Date).getTime();
-                b = 1 == k.length || "tt" == c.m ? a + 3E3 : 2 == k.length ? a + 3800 : 3 == k.length || "tt" == k[k.length - 1] || location.href.match(/challenge\.html/) ? a + 4500 : 4 == k.length ? a + 4500 + Math.floor(300 * Math.random() + (e - a) / 6) : 5 == k.length ? a + 4500 + Math.floor(600 * Math.random() + (e - a) / 3) : a + 4500 + Math.floor(900 * Math.random() + (e - a) / 2);
-                19 == f ? b = a + Math.floor(80 * (b - a) / 100) : 15 == f ? b = a + Math.floor(86 *
-                    (b - a) / 100) : 13 == f && (b = a + Math.floor(92 * (b - a) / 100));
-                b > e ? setTimeout(ia, b - e, c.m, c.r) : ia(c.m, c.r)
-            }, "json").fail(function() {
-            3 > w ? setTimeout(pa, 1E3 * w) : T("Sorry, an Error Occurred", 1)
-        })
+        try {
+            move = WeichiAI.chooseMove(n, F, {
+                size: f,
+                history: k,
+                level: g,
+                isLegal: fa
+            })
+        } catch (error) {
+            console.error("Local AI move failed", error);
+            move = "tt"
+        }
+        w = 0;
+        setTimeout(ia, 450 + Math.floor(450 * Math.random()), move, k.length)
     }
 
     function ia(a, e) {
@@ -592,28 +579,15 @@ $(function() {
     }
 
     function sa() {
-        var a = (new Date).getTime() + 2E3,
-            e;
         ++w;
-        $.post("http://" + playServer + "/play/score.cgi?m=" + E + "&cm=" + Y, {
-                i: N,
-                z: Z,
-                f: "j",
-                dummy: (new Date).getTime()
-            },
-            function(b) {
-                w = 0;
-                e = (new Date).getTime();
-                H = Number(b.s);
-                "0" != b.d && (x = b.d);
-                a > e ? setTimeout(Aa, a - e) : Aa()
-            }, "json").fail(function() {
-            3 > w ? setTimeout(sa, 1E3 * w) : T("Sorry, an Error Occurred", 1)
-        })
+        H = WeichiAI.score(n, f, 8 >= f || 0 == g || A || location.href.match(/jungo\.html/) ? 0 : 6.5);
+        x = "";
+        w = 0;
+        setTimeout(Aa, 600)
     }
 
     function Aa() {
-        Ba[N] || (Ba[N] = !0, location.href.match(/challenge\.html/) && (localStorage.setItem("cosumi_game_started", "0"), V = localStorage.getItem("cosumi_rank"), "0" == localStorage.getItem("cosumi_rank") && 20 < H && $("<div id='caution' />").prependTo("#challenge").css({
+        Ba[N] || (Ba[N] = !0, location.href.match(/challenge\.html/) && (localStorage.setItem("luomor_game_started", "0"), V = localStorage.getItem("luomor_rank"), "0" == localStorage.getItem("luomor_rank") && 20 < H && $("<div id='caution' />").prependTo("#challenge").css({
                 borderRadius: "10px",
                 backgroundColor: "#fff2f2",
                 margin: "0px auto 35px",
@@ -623,8 +597,8 @@ $(function() {
                 fontSize: "20px",
                 lineHeight: "160%"
             }).html("\u3053\u306e\u30c1\u30e3\u30ec\u30f3\u30b8\u30e2\u30fc\u30c9\u306f\u3001\u5165\u9580\u8005\u5411\u3051\u306e\u30b3\u30f3\u30c6\u30f3\u30c4\u3067\u306f\u3042\u308a\u307e\u305b\u3093\u3002\u56f2\u7881\u3092\u59cb\u3081\u3066\u9593\u3082\u306a\u3044\u65b9\u306f\u3001<a href='../play.html'>\u901a\u5e38\u7248\u306e\u56f2\u7881\u5bfe\u5c40\u30b2\u30fc\u30e0</a>\u30925\u8def\u76e4\u304b\u3089\u9806\u306b\u3084\u3063\u3066\u3044\u3063\u3066\u307f\u3066\u304f\u3060\u3055\u3044"),
-            0 == H ? localStorage.setItem("cosumi_win", "0") : 0 < H ? (localStorage.setItem("cosumi_win", "0"), "0" != localStorage.getItem("cosumi_rank") && localStorage.setItem("cosumi_rank", String(Number(localStorage.getItem("cosumi_rank")) - 1))) : Number(localStorage.getItem("cosumi_win")) + 1 == Ja[Number(localStorage.getItem("cosumi_rank"))] && localStorage.getItem("cosumi_rank") != ka.length - 1 ? (localStorage.setItem("cosumi_win", "0"), localStorage.setItem("cosumi_rank", String(Number(localStorage.getItem("cosumi_rank")) + 1))) : localStorage.setItem("cosumi_win",
-                String(Number(localStorage.getItem("cosumi_win")) + 1))), ra())
+            0 == H ? localStorage.setItem("luomor_win", "0") : 0 < H ? (localStorage.setItem("luomor_win", "0"), "0" != localStorage.getItem("luomor_rank") && localStorage.setItem("luomor_rank", String(Number(localStorage.getItem("luomor_rank")) - 1))) : Number(localStorage.getItem("luomor_win")) + 1 == Ja[Number(localStorage.getItem("luomor_rank"))] && localStorage.getItem("luomor_rank") != ka.length - 1 ? (localStorage.setItem("luomor_win", "0"), localStorage.setItem("luomor_rank", String(Number(localStorage.getItem("luomor_rank")) + 1))) : localStorage.setItem("luomor_win",
+                String(Number(localStorage.getItem("luomor_win")) + 1))), ra())
     }
 
     function ua() {
@@ -683,7 +657,7 @@ $(function() {
     function Ka() {
         I = 1 == v ? "wr" : "br";
         location.href.match(/challenge\.html/) &&
-            (ja(), V = localStorage.getItem("cosumi_rank"), localStorage.setItem("cosumi_game_started", "0"), localStorage.setItem("cosumi_win", "0"), "0" != localStorage.getItem("cosumi_rank") && localStorage.setItem("cosumi_rank", String(Number(localStorage.getItem("cosumi_rank")) - 1)));
+            (ja(), V = localStorage.getItem("luomor_rank"), localStorage.setItem("luomor_game_started", "0"), localStorage.setItem("luomor_win", "0"), "0" != localStorage.getItem("luomor_rank") && localStorage.setItem("luomor_rank", String(Number(localStorage.getItem("luomor_rank")) - 1)));
         setTimeout(function() {
             if (location.href.match(/(onecolor|blindfold)\.html/))
                 for (var a = 0; a < f; ++a)
@@ -704,11 +678,11 @@ $(function() {
 
     function La() {
         I = 1 == v ? "w" : "b";
-        V = localStorage.getItem("cosumi_rank");
-        localStorage.setItem("cosumi_game_started", "0");
-        localStorage.setItem("cosumi_win", "0");
-        "0" != localStorage.getItem("cosumi_rank") && localStorage.setItem("cosumi_rank",
-            String(Number(localStorage.getItem("cosumi_rank")) - 1));
+        V = localStorage.getItem("luomor_rank");
+        localStorage.setItem("luomor_game_started", "0");
+        localStorage.setItem("luomor_win", "0");
+        "0" != localStorage.getItem("luomor_rank") && localStorage.setItem("luomor_rank",
+            String(Number(localStorage.getItem("luomor_rank")) - 1));
         D("Time is Up");
         l("ok", ea)
     }
@@ -795,7 +769,7 @@ $(function() {
         k.push("tt");
         F = 1 == F ? 2 : 1;
         ba = ca = void 0;
-        F == v ? ($("#darkener").fadeIn(400), D("COSUMI Passed"), 2 <= k.length && "tt" == k[k.length - 2] ? l("ok", qa) : (location.href.match(/challenge\.html/) && za(), l("ok", W))) : 2 <= k.length &&
+        F == v ? ($("#darkener").fadeIn(400), D("LUOMOR Passed"), 2 <= k.length && "tt" == k[k.length - 2] ? l("ok", qa) : (location.href.match(/challenge\.html/) && za(), l("ok", W))) : 2 <= k.length &&
             "tt" == k[k.length - 2] ? (location.href.match(/challenge\.html/) && ja(), qa()) : (location.href.match(/challenge\.html/) && Ea(), S())
     }
 
@@ -1056,18 +1030,18 @@ $(function() {
             left: "0px",
             top: "0px"
         });
-        Number(localStorage.getItem("cosumi_twoclick")) ? (X = !0, $("#1click").hide()) : X = !1;
+        Number(localStorage.getItem("luomor_twoclick")) ? (X = !0, $("#1click").hide()) : X = !1;
         $("#clickbutton").on(b, function(a) {
             if (X = !X) {
                 $("#1click").hide();
                 try {
-                    localStorage.setItem("cosumi_twoclick", "1")
+                    localStorage.setItem("luomor_twoclick", "1")
                 } catch (b) {}
             } else {
                 $("#1click").show();
                 L();
                 try {
-                    localStorage.setItem("cosumi_twoclick", "0")
+                    localStorage.setItem("luomor_twoclick", "0")
                 } catch (b) {}
             }
         });
@@ -1080,13 +1054,13 @@ $(function() {
     })();
     M();
     if (location.href.match(/challenge\.html/)) {
-        if (null == localStorage.getItem("cosumi_rank")) try {
-            localStorage.setItem("cosumi_rank", "0"), localStorage.getItem("cosumi_rank")
+        if (null == localStorage.getItem("luomor_rank")) try {
+            localStorage.setItem("luomor_rank", "0"), localStorage.getItem("luomor_rank")
         } catch (a) {
             T("Sorry, an Error Occurred", 0);
             return
         }
-        "1" == localStorage.getItem("cosumi_game_started") && (localStorage.setItem("cosumi_game_started", "0"), "0" != localStorage.getItem("cosumi_rank") && localStorage.setItem("cosumi_rank", String(Number(localStorage.getItem("cosumi_rank")) - 1)));
+        "1" == localStorage.getItem("luomor_game_started") && (localStorage.setItem("luomor_game_started", "0"), "0" != localStorage.getItem("luomor_rank") && localStorage.setItem("luomor_rank", String(Number(localStorage.getItem("luomor_rank")) - 1)));
         $("#challenge").append("<div id='currentstatus' />").append("<div id='timebar' />");
         $("#currentstatus").css({
             width: "692px",

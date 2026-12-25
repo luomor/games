@@ -153,5 +153,26 @@
             "src": "https://games.luomor.com/assets/Games-icon.png"
         }],
         "url": "https://games.luomor.com/car/"
+    },{
+        "title": "围棋 LUOMOR",
+        "description": "与本地 AI 对弈，支持多种棋盘尺寸和难度。",
+        "images": [{
+            "src": "https://games.luomor.com/assets/Games-icon.png"
+        }],
+        "url": "https://games.luomor.com/weichi/"
+    },{
+        "title": "七夕字母消除（pc）",
+        "description": "按下对应按键，消除不断下落的字母。",
+        "images": [{
+            "src": "https://games.luomor.com/assets/Games-icon.png"
+        }],
+        "url": "https://games.luomor.com/qixi-2022/"
+    },{
+        "title": "七夕字母挑战（pc）",
+        "description": "增加干扰字母，考验反应与键盘熟练度。",
+        "images": [{
+            "src": "https://games.luomor.com/assets/Games-icon.png"
+        }],
+        "url": "https://games.luomor.com/qixi-2022/index3.html"
     }]
 }
