@@ -1,0 +1,163 @@
+@charset "UTF-8";
+
+html, body, div, span, h1, h2, p, ol, ul, li, table, tr, td, form, img{
+	margin: 0;
+	border: 0;
+	padding: 0;
+}
+
+/* A font by Jos Buivenga (exljbris) -> www.exljbris.com */
+@font-face{
+	font-family: "Fontin";
+	src: url("../font/fontin-bold.ttf");
+	font-weight: bold;
+	font-style: normal;
+}
+
+a{
+	text-decoration: none;
+	font-weight: bold;
+	outline-style: none;
+}
+a:link    { color: #184470; }
+a:visited { color: #184470; }
+a:hover   { color: #aa0070; }
+a:active  { color: #aa0070; }
+body{
+	background-color: #f6f8e8;
+}
+em{
+	font-weight: bold;
+	font-style: normal;
+}
+.cosumi{
+	font-weight: bold;
+	color: #aa382d;
+}
+.impact{
+	font-weight: bold;
+	color: #602050;
+}
+#all{
+	width: 748px;
+	margin: 0px auto 0px;
+	font-family: sans-serif;
+	font-size: 130%;
+	color: #332a22;
+}
+#adsense{
+	width: 728px;
+	height: 90px;
+	margin: 10px auto 50px;
+}
+#button{
+	margin: 0px auto;
+	width: 692px;
+}
+#twitter{
+	float: left;
+	margin: 0px 15px 0px 0px;
+}
+iframe.twitter-share-button{
+	vertical-align: bottom !important;
+}
+#facebook{
+	float: left;
+	margin: 0px 15px 0px 0px;
+	transform: scale(1.38);
+	-webkit-transform: scale(1.38);
+	-moz-transform: scale(1.38);
+	-ms-transform: scale(1.38);
+	transform-origin: bottom left;
+	-webkit-transform-origin: bottom left;
+	-moz-transform-origin: bottom left;
+	-ms-transform-origin: bottom left;
+}
+.fb_iframe_widget > span{
+	vertical-align: bottom !important;
+}
+#thearea{
+	clear: both;
+	position: relative;
+	width: 692px;
+	height: 822px;
+	margin: 0px auto;
+}
+#thearea *{
+	position: absolute;
+	font-family: Fontin, serif;
+	font-weight: bold;
+	text-align: center;
+}
+#info{
+	border-radius: 8px;
+	background-color: #f2f2e4;
+	margin: 70px 10px 10px;
+	border: dashed 2px #e0ccb4;
+	padding: 12px;
+	color: #401828;
+	line-height: 150%;
+}
+#info #rule{
+	text-align: center;
+}
+#info table{
+	margin: 15px auto 40px;
+}
+#info td{
+	padding: 3px 5px;
+	line-height: 110%;
+	text-align: left;
+}
+#info td.boardsize{
+	font-weight: bold;
+	text-align: center;
+}
+#info #lost{
+	margin: 20px 0px 5px;
+	color: #669048;
+	font-family: Georgia, 'Times New Roman', Times, serif;
+	font-weight: bold;
+	font-style: italic;
+	text-align: center;
+	line-height: 100%;
+}
+#info #lostnumber{
+	color: #dd7000;
+}
+#info #gameinfo{
+	color: #506050;
+	font-weight: bold;
+	font-style: italic;
+	margin: 0px 0px 5px;
+}
+#info #gameinfo .gameinfotitle{
+	color: #806630;
+	font-style: normal;
+}
+#info #sgf{
+	background-color: #f8f8f6;
+	overflow: auto;
+	font-family: 'Courier New', Courier, monospace;
+	font-size: 70%;
+	color: #224033;
+	padding: 8px 10px;
+	border: solid 1px #dddddd;
+	margin: 5px 3px 20px;
+	line-height: 110%;
+}
+#info #newgame{
+	font-family: Georgia, 'Times New Roman', Times, serif;
+	font-size: 140%;
+	text-align: center;
+	text-shadow: 1px 1px 4px #888888;
+	line-height: 100%;
+}
+#errormessage{
+	font-size: 180%;
+	font-weight: bold;
+	color: #aa2233;
+	margin: 70px 20px 0px;
+	text-align: center;
+	line-height: 120%;
+}
