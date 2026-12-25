@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh"><head><meta http-equiv="Content-Type" content="text/html" charset="utf-8"/><meta name="apple-mobile-web-app-capable" content="yes"/><meta name="mobile-web-app-capable" content="yes"/><meta name="viewport" content="width=device-width,user-scalable=no"/><meta name="description" content="烙馍网 魔方栈 优美而强大的网页魔方"/><meta name="keywords" content="烙馍网 魔方 魔方栈 虚拟魔方 公式播放 动画制作"/><link rel="canonical" href="https://games.luomor.com/cuber/" /><meta property="og:title" content="烙馍网-魔方栈" /><meta property="og:description" content="烙馍网 魔方栈 优美而强大的网页魔方" /><meta property="og:url" content="https://games.luomor.com/cuber/" /><meta property="og:type" content="website" /><title>烙馍网-魔方栈</title>
+<!doctype html><html lang="zh"><head><meta http-equiv="Content-Type" content="text/html" charset="utf-8"/><meta name="apple-mobile-web-app-capable" content="yes"/><meta name="mobile-web-app-capable" content="yes"/><meta name="viewport" content="width=device-width,user-scalable=no"/><meta name="description" content="烙馍网 魔方栈 优美而强大的网页魔方"/><meta name="keywords" content="烙馍网 魔方 魔方栈 虚拟魔方 公式播放 动画制作"/><link rel="canonical" href="https://games.luomor.com/cuber/" /><meta property="og:title" content="烙馍网-魔方栈" /><meta property="og:description" content="烙馍网 魔方栈 优美而强大的网页魔方" /><meta property="og:url" content="https://games.luomor.com/cuber/" /><meta property="og:type" content="website" /><meta name="theme-color" content="#6750c9" /><title>烙馍网-魔方栈</title>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6096731848877113" crossorigin="anonymous"></script>
     <script async src="https://fundingchoicesmessages.google.com/i/pub-6096731848877113?ers=1"></script><script>(function() {function signalGooglefcPresent() {if (!window.frames['googlefcPresent']) {if (document.body) {const iframe = document.createElement('iframe'); iframe.style = 'width: 0; height: 0; border: none; z-index: -1000; left: -1000px; top: -1000px;'; iframe.style.display = 'none'; iframe.name = 'googlefcPresent'; document.body.appendChild(iframe);} else {setTimeout(signalGooglefcPresent, 0);}}}signalGooglefcPresent();})();</script>
     <script>(function(){'use strict';function aa(a){var b=0;return function(){return b<a.length?{done:!1,value:a[b++]}:{done:!0}}}var ba=typeof Object.defineProperties=="function"?Object.defineProperty:function(a,b,c){if(a==Array.prototype||a==Object.prototype)return a;a[b]=c.value;return a};
@@ -56,7 +56,13 @@ window.__h82AlnkH6D91__("WyJwdWItNjA5NjczMTg0ODg3NzExMyIsW251bGwsbnVsbCxudWxsLCJ
       var s = document.getElementsByTagName("script")[0];
       s.parentNode.insertBefore(hm, s);
     })();
-</script><style>html,
+</script><style>:root {
+      color-scheme: light;
+      --violet: #6750c9;
+      --page: #f7f5fb;
+      --ink: #29243f;
+    }
+    html,
     body,
     #app {
       margin: 0 auto;
@@ -65,4 +71,76 @@ window.__h82AlnkH6D91__("WyJwdWItNjA5NjczMTg0ODg3NzExMyIsW251bGwsbnVsbCxudWxsLCJ
       height: 100%;
       overflow: hidden;
       user-select: none;
+      background: var(--page);
+    }
+    body,
+    .v-application {
+      color: var(--ink) !important;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif !important;
+    }
+    .v-application,
+    .v-application .application--wrap {
+      background: var(--page) !important;
+    }
+    .v-application .primary,
+    .v-application .v-btn.primary {
+      background-color: var(--violet) !important;
+      border-color: var(--violet) !important;
+    }
+    .v-application .primary--text,
+    .v-application .v-btn--text:not(.primary):not(.success):not(.error):not(.info):not(.v-btn--disabled) {
+      color: var(--violet) !important;
+    }
+    .v-application .v-btn {
+      letter-spacing: 0;
+    }
+    .v-application .v-btn:not(.v-btn--round):not(.v-btn--fab) {
+      border-radius: 8px;
+    }
+    .v-application .v-btn:hover:before {
+      opacity: 0.08;
+    }
+    .v-application .v-card {
+      overflow: hidden;
+      border: 1px solid rgba(103, 80, 201, 0.18);
+      border-radius: 12px;
+      background: #fff !important;
+      color: var(--ink) !important;
+      box-shadow: 0 12px 32px rgba(41, 36, 63, 0.12) !important;
+    }
+    .v-application .v-card__title {
+      color: var(--ink);
+      font-weight: 650;
+    }
+    .v-application .v-card__text,
+    .v-application .v-card__text p {
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    .v-application a {
+      color: var(--violet);
+      text-underline-offset: 3px;
+    }
+    .v-application .v-input input,
+    .v-application .v-input textarea,
+    .v-application .v-label {
+      color: var(--ink) !important;
+    }
+    .v-application .v-text-field--outlined fieldset {
+      border-color: rgba(103, 80, 201, 0.3);
+    }
+    .v-application .v-text-field--outlined.v-input--is-focused fieldset {
+      border-color: var(--violet);
+    }
+    .v-application .v-slider__track-fill,
+    .v-application .v-slider__thumb {
+      background-color: var(--violet) !important;
+      border-color: var(--violet) !important;
+    }
+    .v-application button:focus-visible,
+    .v-application a:focus-visible,
+    .v-application input:focus-visible,
+    .v-application textarea:focus-visible {
+      outline: 3px solid var(--violet) !important;
+      outline-offset: 2px;
     }</style><link rel="icon" href="icon.png"><script defer="defer" src="vendor.633f5fb65b1706bf7944.js"></script><script defer="defer" src="index.89d0d742e827f693bffa.js"></script></head><body><div id="app"></div></body></html>

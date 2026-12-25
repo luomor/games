@@ -14,15 +14,17 @@ input{
 }
 body,html{
     overflow: hidden;
-    font-family: "微软雅黑";
-    moz-user-select: -moz-none; 
-    -moz-user-select: none; 
-    -o-user-select:none; 
-    -khtml-user-select:none; 
-    -webkit-user-select:none; 
-    -ms-user-select:none; 
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    moz-user-select: -moz-none;
+    -moz-user-select: none;
+    -o-user-select:none;
+    -khtml-user-select:none;
+    -webkit-user-select:none;
+    -ms-user-select:none;
     user-select:none;
-    background: #000;
+    background: #f7f5fb;
+    color: #302a3c;
+    -webkit-font-smoothing: antialiased;
 }
 img{
     display: block;
@@ -92,7 +94,10 @@ to {opacity: 0;}
 }
 .PopupBox{
     width: 266px;
-    background:rgba(252,252,252,1);
+    background: #fff;
+    border: 1px solid rgba(103,80,201,.16);
+    border-radius: 16px;
+    box-shadow: 0 16px 40px rgba(42,31,70,.18);
     position: absolute;
     top: 0;
     left: calc(50% - 133px);
@@ -113,9 +118,10 @@ to {opacity: 0;}
     width: 100%;
     text-align: center;
     font-size: 22px;
-    line-height: 18px;
+    line-height: 1.4;
     text-align: center;
-    color: #FE5A99;
+    color: #6750c9;
+    font-weight: 650;
 }
 .gameOverIcon{
     height: 60px;
@@ -127,18 +133,38 @@ to {opacity: 0;}
     background-size: 100%;
 }
 .PopupBoxBtn{
+    display: block;
+    box-sizing: border-box;
     width: 70%;
+    padding: 0 16px;
+    border: 0;
+    font-family: inherit;
     font-size: .36rem;
-    line-height: 0.8rem;
+    font-weight: 600;
+    line-height: .8rem;
     text-align: center;
     height: 0.8rem;
-    background-color: #FE5A99;
-    border-radius:25px;
-    color: white;
+    background-color: #6750c9;
+    border-radius: 999px;
+    box-shadow: 0 6px 16px rgba(103,80,201,.24);
+    color: #fff;
     margin: 0 auto;
     position: absolute;
     bottom: 20px;
     left: 15%;
+    cursor: pointer;
+    transition: background-color .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+.PopupBoxBtn:hover{
+    background-color: #5943b5;
+    box-shadow: 0 8px 20px rgba(103,80,201,.3);
+}
+.PopupBoxBtn:active{
+    transform: translateY(1px);
+}
+.PopupBoxBtn:focus-visible{
+    outline: 3px solid #342360;
+    outline-offset: 3px;
 }
 #gameOverBoxBtn{
     margin-top: 0.18rem;

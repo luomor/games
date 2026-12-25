@@ -146,3 +146,92 @@ body.light #timer {
 	background: #dedede;
 	color: #bbb;
 }
+
+/* LUOMOR visual refresh: keep the DOM game controls and timing logic intact. */
+body {
+	min-height: 100vh;
+	box-sizing: border-box;
+	color: #f7f5fb;
+	background: #262238;
+}
+
+button {
+	border-radius: 12px;
+	transition: box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+button:hover {
+	box-shadow: 0 8px 24px rgba(20, 14, 40, 0.28);
+}
+
+button:focus-visible,
+a:focus-visible {
+	outline: 3px solid var(--lm-focus);
+	outline-offset: 3px;
+}
+
+#timer {
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	color: #d8d1eb;
+	background: #383247;
+	box-shadow: 0 8px 24px rgba(20, 14, 40, 0.16);
+}
+
+#timer .progress {
+	border-radius: 6px;
+	background: var(--lm-primary);
+}
+
+#problem {
+	max-width: 512px;
+	margin: 24px auto;
+	padding: 24px;
+	box-sizing: border-box;
+	border: 1px solid rgba(255, 255, 255, 0.1);
+	border-radius: 16px;
+	color: #ffffff;
+	background: #302a44;
+	box-shadow: 0 12px 32px rgba(20, 14, 40, 0.18);
+}
+
+#retry {
+	border-color: var(--lm-primary);
+	background: var(--lm-primary);
+}
+
+#retry:hover {
+	background: var(--lm-primary-hover);
+}
+
+#gameover {
+	background-color: rgba(30, 24, 48, 0.94);
+}
+
+#credits {
+	color: #c8c0dc;
+}
+
+#credits a {
+	color: #b8a9ff;
+}
+
+body.light {
+	color: var(--lm-ink);
+	background: var(--lm-canvas);
+}
+
+body.light #timer,
+body.light #problem {
+	border-color: var(--lm-border);
+	color: var(--lm-ink);
+	background: var(--lm-surface);
+	box-shadow: 0 12px 32px var(--lm-shadow);
+}
+
+body.light #credits {
+	color: var(--lm-muted);
+}
+
+body.light #credits a {
+	color: var(--lm-primary);
+}

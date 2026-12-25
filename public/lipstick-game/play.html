@@ -56,16 +56,16 @@
     <img id="levelSwitchBoxMain" class="levelSwitchBoxMain" src="./img/level_1_main.jpg">
 
 </div>
-<div class="PopupBox" id="gameOverBox" style="display: none;">
+<div class="PopupBox" id="gameOverBox" role="dialog" aria-labelledby="gameOverBoxTitle" style="display: none;">
     <!--<div id="gameOverClose" class="close"><img src="https://wxopen.yiszh.com/addons/wn_ttrouges/style/img/close_btn.jpg"></div>-->
     <!--<div class="gameOverIcon"></div>-->
     <div id="gameOverBoxTitle">闯关失败</div>
-    <div class="PopupBoxBtn" id="gameOverBoxBtn">重新闯关</div>
+    <button type="button" class="PopupBoxBtn" id="gameOverBoxBtn">重新闯关</button>
 </div>
-<div class="PopupBox" id="gameSuccessBox" style="display: none;">
+<div class="PopupBox" id="gameSuccessBox" role="dialog" aria-labelledby="gameSuccessBoxText" style="display: none;">
     <!--<div id="gameSuccessClose" class="close"><img src="https://wxopen.yiszh.com/addons/wn_ttrouges/style/img/close_btn.jpg"></div>-->
     <div id="gameSuccessBoxText">恭喜您，闯关成功</div>
-    <div class="PopupBoxBtn" id="gameSuccessBoxBtn">点击我的口红领取</div>
+    <button type="button" class="PopupBoxBtn" id="gameSuccessBoxBtn">点击我的口红领取</button>
 </div>
 <!-- blur -->
 <div class="layoutRoot " id="app" data-game_id="undefined" data-openid="">

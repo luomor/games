@@ -94,6 +94,108 @@ window.__h82AlnkH6D91__("WyJwdWItNjA5NjczMTg0ODg3NzExMyIsW251bGwsbnVsbCxudWxsLCJ
         animation: octocat-wave 560ms ease-in-out
       }
     }
+
+    :root {
+      color-scheme: light;
+      --violet: #6750c9;
+      --page: #f7f5fb;
+      --ink: #29243f;
+    }
+    html {
+      background: var(--page);
+    }
+    body {
+      margin: 0;
+      min-width: 320px;
+      min-height: 100vh;
+      background: var(--page);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    button,
+    input,
+    textarea,
+    select {
+      font: inherit;
+    }
+    #container {
+      min-height: 100vh;
+      padding: 24px;
+      overflow: auto;
+    }
+    #container > div {
+      align-items: flex-start;
+      justify-content: center;
+      gap: 16px;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    #container .screen {
+      flex: 0 0 auto;
+      border: 1px solid rgba(103, 80, 201, 0.24);
+      border-radius: 8px;
+      box-shadow: 0 14px 36px rgba(41, 36, 63, 0.16);
+    }
+    #container .about {
+      margin-left: 0;
+      padding: 16px;
+      background: #fff;
+      border: 1px solid rgba(103, 80, 201, 0.2);
+      border-radius: 8px;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 13px;
+      line-height: 1.65;
+      box-shadow: 0 8px 24px rgba(41, 36, 63, 0.08);
+    }
+    #container .about p {
+      margin: 0 0 12px;
+    }
+    #container .about p:last-child {
+      margin-bottom: 0;
+    }
+    #container .about .close {
+      top: 8px;
+      right: 8px;
+      padding: 3px 8px;
+      border: 1px solid rgba(103, 80, 201, 0.28);
+      border-radius: 4px;
+      background: var(--page);
+      color: var(--violet);
+      cursor: pointer;
+    }
+    #container .about .close:hover {
+      background: var(--violet);
+      color: #fff;
+    }
+    #container button:focus-visible,
+    #container a:focus-visible {
+      outline: 3px solid var(--violet);
+      outline-offset: 3px;
+    }
+    #container .text-area:hover {
+      fill: rgba(103, 80, 201, 0.35);
+    }
+    #container .text-area.selected,
+    #container .text-area:active {
+      fill: var(--violet);
+    }
+    #container .area-button:hover {
+      stroke: var(--violet);
+    }
+    @media (max-width: 760px) {
+      #container {
+        padding: 12px;
+      }
+      #container > div {
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      #container .about {
+        max-width: 320px;
+        margin: 0 auto;
+      }
+    }
   </style>
 </head>
 

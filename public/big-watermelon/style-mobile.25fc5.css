@@ -122,3 +122,39 @@ p.footer {
 @keyframes animate-stripes {
     0% {background-position: 0 0;} 100% {background-position: 60px 0;}
 }
+
+/* LUOMOR shell polish: loading screen and keyboard focus only. */
+body {
+  color: #302a3c;
+  background-color: #292336;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+#splash {
+  background-color: #292336;
+}
+
+.progress-bar {
+  height: 6px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, .24);
+  background: #413653;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .24);
+}
+
+.progress-bar span {
+  background-color: #6750c9;
+  box-shadow: 0 0 12px rgba(103, 80, 201, .55);
+}
+
+#GameCanvas:focus-visible {
+  outline: 3px solid #b7a6f2;
+  outline-offset: -3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stripes span {
+    animation: none;
+  }
+}
